@@ -1,0 +1,16 @@
+.pio/
+.venv/
+__pycache__/
+*.py[cod]
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/settings.json
+include/secrets.h
+platformio.local.ini
+.env
+.env.*
+!.env.example
+logs/
+backups/
+compile_commands.json

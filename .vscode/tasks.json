@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Firmware: build USB",
+            "type": "process",
+            "command": "${workspaceFolder}/scripts/pio",
+            "args": ["run", "-e", "usb"],
+            "group": {"kind": "build", "isDefault": true},
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Firmware: upload USB",
+            "type": "process",
+            "command": "${workspaceFolder}/scripts/pio",
+            "args": ["run", "-e", "usb", "-t", "upload"],
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Firmware: serial monitor",
+            "type": "process",
+            "command": "${workspaceFolder}/scripts/pio",
+            "args": ["device", "monitor", "-e", "usb"],
+            "problemMatcher": []
+        }
+    ]
+}

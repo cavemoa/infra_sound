@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+test_binary=$(mktemp)
+trap 'rm -f "$test_binary"' EXIT
+g++ -std=c++17 -Wall -Wextra -Werror -Iinclude test/test_sdp810_codec.cpp -o "$test_binary"
+"$test_binary"

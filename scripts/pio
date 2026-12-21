@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ -x "${PLATFORMIO_CORE_DIR:-$HOME/.platformio}/penv/bin/pio" ]]; then
+    exec "${PLATFORMIO_CORE_DIR:-$HOME/.platformio}/penv/bin/pio" "$@"
+fi
+if command -v pio >/dev/null 2>&1; then
+    exec pio "$@"
+fi
+echo 'PlatformIO Core not found. Open VS Code with the PlatformIO extension first.' >&2
+exit 1
