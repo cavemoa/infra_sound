@@ -5,23 +5,76 @@
             "label": "Firmware: build USB",
             "type": "process",
             "command": "${workspaceFolder}/scripts/pio",
-            "args": ["run", "-e", "usb"],
-            "group": {"kind": "build", "isDefault": true},
-            "problemMatcher": ["$gcc"]
+            "args": [
+                "run",
+                "-e",
+                "usb"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
         },
         {
             "label": "Firmware: upload USB",
             "type": "process",
             "command": "${workspaceFolder}/scripts/pio",
-            "args": ["run", "-e", "usb", "-t", "upload"],
-            "problemMatcher": ["$gcc"]
+            "args": [
+                "run",
+                "-e",
+                "usb",
+                "-t",
+                "upload"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ]
         },
         {
-            "label": "Firmware: serial monitor",
+            "label": "Firmware: upload OTA",
             "type": "process",
             "command": "${workspaceFolder}/scripts/pio",
-            "args": ["device", "monitor", "-e", "usb"],
-            "problemMatcher": []
+            "args": [
+                "run",
+                "-e",
+                "ota",
+                "-t",
+                "upload"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Firmware: capture USB waveform (60 seconds)",
+            "type": "process",
+            "command": "uv",
+            "args": [
+                "run",
+                "--locked",
+                "python",
+                "-m",
+                "bench.capture",
+                "--seconds",
+                "60"
+            ],
+            "problemMatcher": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Dashboard: start local Panel app",
+            "type": "process",
+            "command": "${workspaceFolder}/scripts/dashboard",
+            "args": [],
+            "problemMatcher": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
         }
     ]
 }

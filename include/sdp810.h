@@ -37,6 +37,12 @@ public:
 
     int16_t scale() const { return scale_; }
 
+    bool stop() {
+        const bool result = command(0x3ff9);
+        delay(2);
+        return result;
+    }
+
 private:
     bool command(uint16_t value) {
         bus_.beginTransmission(address);

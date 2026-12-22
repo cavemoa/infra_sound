@@ -1,0 +1,7 @@
+{
+  "ssid": "YOUR_WIFI_NETWORK",
+  "wifi_password": "YOUR_WIFI_PASSWORD",
+  "ota_password": "REPLACE_WITH_A_UNIQUE_PASSWORD_AT_LEAST_16_CHARACTERS",
+  "hostname": "infrasound-nply",
+  "host": "infrasound-nply.local"
+}

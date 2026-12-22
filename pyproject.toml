@@ -1,0 +1,13 @@
+[project]
+name = "infrasound-bench"
+version = "0.2.0"
+description = "USB waveform acquisition and Panel bench dashboard"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.2,<3", "panel>=1.9,<2", "pyserial==3.5"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "playwright>=1.50,<2"]
+
+[tool.pytest.ini_options]
+testpaths = ["test/python"]
+pythonpath = ["."]
